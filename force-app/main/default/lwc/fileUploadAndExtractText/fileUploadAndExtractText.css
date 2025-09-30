@@ -1,0 +1,10 @@
+.slds-modal__container {
+    max-width: 600px; /* Adjust width as needed */
+    width: 90%; /* Makes it responsive */
+    margin: auto;
+}
+
+.slds-m-around_medium {
+    max-width: 500px; /* Ensures inner content doesn’t stretch */
+    margin: auto;
+}

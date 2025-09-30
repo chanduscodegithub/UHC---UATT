@@ -1,0 +1,62 @@
+<template>
+    <lightning-quick-action-panel header="Upload and Process RFP Response">
+        <template if:true={showSpinner}>
+            <div class="exampleHolder">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+        
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- Company Name -->
+                    <lightning-input label="Company" value={company} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- Primary Consultant -->
+                    <lightning-input label="Primary Consultant" value={primaryConsultant} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- Consulting Firm -->
+                    <lightning-input label="Consulting Firm" value={consultingFirm} disabled></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- Sales Season -->
+                    <lightning-input label="Sales Season" value={year} disabled></lightning-input>
+                </div>
+        
+                <div class="slds-col slds-size_1-of-1 slds-m-top_medium">
+                    <!-- File Upload -->
+                    <lightning-input 
+                        type="file" 
+                        label="Upload RFP Response" 
+                        onchange={openfileUpload} 
+                        accept=".docx"
+                        class="slds-m-bottom_x-small">
+                    </lightning-input>
+                    <div class="slds-text-body_small">
+                       <strong> Note:</strong> Currently Microsoft Word document (.docx format) is supported.
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1">
+                    <template if:true={uploading}>
+                        <div class="slds-m-top_small">Uploading your RFP file...</div>
+                    </template>
+                    <template if:true={fileName}>
+                <div class="slds-m-top_small">
+                  <strong>File Name:</strong> {fileName}
+                </div>
+            </template>
+
+                </div>
+            </div>
+        </div>    
+        
+        <div slot="footer">
+            <lightning-button variant="neutral" label="Cancel" onclick={closeQuickAction}></lightning-button>
+            <lightning-button variant="brand" label="Create RFP" class="slds-m-left_x-small" onclick={saveRFPDocument}>
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>
